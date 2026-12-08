@@ -1,277 +1,277 @@
 {
-  "update_time": "2026-12-08 04:54 (盘前)",
+  "update_time": "2026-12-08 19:07 (收盘)",
   "stocks": {
     "603986": {
       "name": "兆易创新",
-      "price": 218.5,
-      "change_pct": -5.77,
-      "date": "2026-12-07",
+      "price": 225.68,
+      "change_pct": 3.29,
+      "date": "2026-12-08",
       "sina_code": "sh603986",
-      "pe": 1538177568.0
+      "pe": null
     },
     "688008": {
       "name": "澜起科技",
-      "price": 138.83,
-      "change_pct": -5.77,
-      "date": "2026-12-07",
+      "price": 144.6,
+      "change_pct": 4.16,
+      "date": "2026-12-08",
       "sina_code": "sh688008",
-      "pe": 1694472934.55
+      "pe": null
     },
     "688126": {
       "name": "沪硅产业",
-      "price": 22.37,
-      "change_pct": -0.62,
-      "date": "2026-12-07",
+      "price": 24.02,
+      "change_pct": 7.38,
+      "date": "2026-12-08",
       "sina_code": "sh688126",
-      "pe": 739333733.01
+      "pe": null
     },
     "688037": {
       "name": "芯源微",
-      "price": 293.71,
-      "change_pct": -2.13,
-      "date": "2026-12-07",
+      "price": 295.0,
+      "change_pct": 0.44,
+      "date": "2026-12-08",
       "sina_code": "sh688037",
-      "pe": 593588750.01
+      "pe": null
     },
     "688012": {
       "name": "中微公司",
-      "price": 272.0,
-      "change_pct": -3.2,
-      "date": "2026-12-07",
+      "price": 271.01,
+      "change_pct": -0.36,
+      "date": "2026-12-08",
       "sina_code": "sh688012",
-      "pe": 2605331186.56
+      "pe": null
     },
     "002371": {
       "name": "北方华创",
-      "price": 534.0,
-      "change_pct": -2.71,
-      "date": "2026-12-07",
+      "price": 538.16,
+      "change_pct": 0.78,
+      "date": "2026-12-08",
       "sina_code": "sz002371",
-      "pe": 3887273286.66
+      "pe": null
     },
     "688072": {
       "name": "拓荆科技",
-      "price": 598.6,
-      "change_pct": 1.98,
-      "date": "2026-12-07",
+      "price": 626.0,
+      "change_pct": 4.58,
+      "date": "2026-12-08",
       "sina_code": "sh688072",
-      "pe": 1748949194.22
+      "pe": null
     },
     "688082": {
       "name": "盛美上海",
-      "price": 250.68,
-      "change_pct": -4.14,
-      "date": "2026-12-07",
+      "price": 262.8,
+      "change_pct": 4.83,
+      "date": "2026-12-08",
       "sina_code": "sh688082",
-      "pe": 1216465595.94
+      "pe": null
     },
     "688361": {
       "name": "中科飞测",
-      "price": 294.18,
-      "change_pct": 2.5,
-      "date": "2026-12-07",
+      "price": 303.46,
+      "change_pct": 3.15,
+      "date": "2026-12-08",
       "sina_code": "sh688361",
-      "pe": 1035665605.75
+      "pe": null
     },
     "600641": {
       "name": "先导基电",
-      "price": 30.7,
-      "change_pct": -7.39,
-      "date": "2026-12-07",
+      "price": 31.75,
+      "change_pct": 3.42,
+      "date": "2026-12-08",
       "sina_code": "sh600641",
-      "pe": 292035567.44
+      "pe": null
     },
     "603650": {
       "name": "彤程新材",
-      "price": 48.41,
-      "change_pct": -4.93,
-      "date": "2026-12-07",
+      "price": 49.32,
+      "change_pct": 1.88,
+      "date": "2026-12-08",
       "sina_code": "sh603650",
-      "pe": 331202663.48
+      "pe": null
     },
     "688268": {
       "name": "华特气体",
-      "price": 88.2,
-      "change_pct": -9.89,
-      "date": "2026-12-07",
+      "price": 93.55,
+      "change_pct": 6.07,
+      "date": "2026-12-08",
       "sina_code": "sh688268",
-      "pe": 112615557.52
+      "pe": null
     },
     "300666": {
       "name": "江丰电子",
-      "price": 219.8,
-      "change_pct": -3.17,
-      "date": "2026-12-07",
+      "price": 229.9,
+      "change_pct": 4.6,
+      "date": "2026-12-08",
       "sina_code": "sz300666",
-      "pe": 606584440.43
+      "pe": null
     },
     "688019": {
       "name": "安集科技",
-      "price": 228.1,
-      "change_pct": -3.39,
-      "date": "2026-12-07",
+      "price": 241.29,
+      "change_pct": 5.78,
+      "date": "2026-12-08",
       "sina_code": "sh688019",
-      "pe": 520881274.58
+      "pe": null
     },
     "002409": {
       "name": "雅克科技",
-      "price": 84.15,
-      "change_pct": -4.34,
-      "date": "2026-12-07",
+      "price": 87.79,
+      "change_pct": 4.33,
+      "date": "2026-12-08",
       "sina_code": "sz002409",
-      "pe": 400493141.04
+      "pe": null
     },
     "300395": {
       "name": "菲利华",
-      "price": 63.12,
-      "change_pct": -4.17,
-      "date": "2026-12-07",
+      "price": 64.79,
+      "change_pct": 2.65,
+      "date": "2026-12-08",
       "sina_code": "sz300395",
-      "pe": 331838934.16
+      "pe": null
     },
     "002463": {
       "name": "沪电股份",
-      "price": 77.98,
-      "change_pct": -8.43,
-      "date": "2026-12-07",
+      "price": 81.08,
+      "change_pct": 3.98,
+      "date": "2026-12-08",
       "sina_code": "sz002463",
-      "pe": 1508474869.37
+      "pe": null
     },
     "002916": {
       "name": "深南电路",
-      "price": 222.52,
-      "change_pct": -7.44,
-      "date": "2026-12-07",
+      "price": 229.3,
+      "change_pct": 3.05,
+      "date": "2026-12-08",
       "sina_code": "sz002916",
-      "pe": 1515659365.67
+      "pe": null
     },
     "002938": {
       "name": "鹏鼎控股",
-      "price": 46.79,
-      "change_pct": -5.65,
-      "date": "2026-12-07",
+      "price": 47.4,
+      "change_pct": 1.3,
+      "date": "2026-12-08",
       "sina_code": "sz002938",
-      "pe": 1084375402.28
+      "pe": null
     },
     "300308": {
       "name": "中际旭创",
-      "price": 409.6,
-      "change_pct": -6.91,
-      "date": "2026-12-07",
+      "price": 417.0,
+      "change_pct": 1.81,
+      "date": "2026-12-08",
       "sina_code": "sz300308",
-      "pe": 4801562943.49
+      "pe": null
     },
     "300502": {
       "name": "新易盛",
-      "price": 180.63,
-      "change_pct": -8.08,
-      "date": "2026-12-07",
+      "price": 185.21,
+      "change_pct": 2.54,
+      "date": "2026-12-08",
       "sina_code": "sz300502",
-      "pe": 2519313941.64
+      "pe": null
     },
     "300394": {
       "name": "天孚通信",
-      "price": 132.06,
-      "change_pct": -5.81,
-      "date": "2026-12-07",
+      "price": 140.0,
+      "change_pct": 6.01,
+      "date": "2026-12-08",
       "sina_code": "sz300394",
-      "pe": 1440543617.82
+      "pe": null
     },
     "002281": {
       "name": "光迅科技",
-      "price": 106.5,
-      "change_pct": -4.91,
-      "date": "2026-12-07",
+      "price": 108.4,
+      "change_pct": 1.78,
+      "date": "2026-12-08",
       "sina_code": "sz002281",
-      "pe": 881518325.97
+      "pe": null
     },
     "688498": {
       "name": "源杰科技",
-      "price": 731.0,
-      "change_pct": -7.7,
-      "date": "2026-12-07",
+      "price": 754.16,
+      "change_pct": 3.17,
+      "date": "2026-12-08",
       "sina_code": "sh688498",
-      "pe": 910097755.87
+      "pe": null
     },
     "601138": {
       "name": "工业富联",
-      "price": 38.28,
-      "change_pct": -7.29,
-      "date": "2026-12-07",
+      "price": 38.7,
+      "change_pct": 1.1,
+      "date": "2026-12-08",
       "sina_code": "sh601138",
-      "pe": 7596318526.32
+      "pe": null
     },
     "000977": {
       "name": "浪潮信息",
-      "price": 47.8,
-      "change_pct": -1.77,
-      "date": "2026-12-07",
+      "price": 48.66,
+      "change_pct": 1.8,
+      "date": "2026-12-08",
       "sina_code": "sz000977",
-      "pe": 701931841.09
+      "pe": null
     },
     "603019": {
       "name": "中科曙光",
-      "price": 81.06,
-      "change_pct": 1.2,
-      "date": "2026-12-07",
+      "price": 82.65,
+      "change_pct": 1.96,
+      "date": "2026-12-08",
       "sina_code": "sh603019",
-      "pe": 1185316307.61
+      "pe": null
     },
     "601869": {
       "name": "长飞光纤",
-      "price": 249.8,
-      "change_pct": -4.33,
-      "date": "2026-12-07",
+      "price": 258.61,
+      "change_pct": 3.53,
+      "date": "2026-12-08",
       "sina_code": "sh601869",
-      "pe": 2068106959.78
+      "pe": null
     },
     "600487": {
       "name": "亨通光电",
-      "price": 37.64,
-      "change_pct": -5.88,
-      "date": "2026-12-07",
+      "price": 39.43,
+      "change_pct": 4.76,
+      "date": "2026-12-08",
       "sina_code": "sh600487",
-      "pe": 928350045.53
+      "pe": null
     },
     "600522": {
       "name": "中天科技",
-      "price": 22.27,
-      "change_pct": -3.34,
-      "date": "2026-12-07",
+      "price": 22.96,
+      "change_pct": 3.1,
+      "date": "2026-12-08",
       "sina_code": "sh600522",
-      "pe": 760063887.5
+      "pe": null
     },
     "600584": {
       "name": "长电科技",
-      "price": 56.86,
-      "change_pct": -2.8,
-      "date": "2026-12-07",
+      "price": 57.66,
+      "change_pct": 1.41,
+      "date": "2026-12-08",
       "sina_code": "sh600584",
-      "pe": 1017461124.5
+      "pe": null
     },
     "000021": {
       "name": "深科技",
-      "price": 25.72,
-      "change_pct": -3.34,
-      "date": "2026-12-07",
+      "price": 26.71,
+      "change_pct": 3.85,
+      "date": "2026-12-08",
       "sina_code": "sz000021",
-      "pe": 407642571.63
+      "pe": null
     },
     "002156": {
       "name": "通富微电",
-      "price": 41.9,
-      "change_pct": -2.22,
-      "date": "2026-12-07",
+      "price": 43.1,
+      "change_pct": 2.86,
+      "date": "2026-12-08",
       "sina_code": "sz002156",
-      "pe": 667801238.81
+      "pe": null
     },
     "513310": {
       "name": "中韩半导体ETF华泰柏瑞",
-      "price": 3.704,
-      "change_pct": -0.48,
-      "date": "2026-12-07",
+      "price": 3.848,
+      "change_pct": 3.89,
+      "date": "2026-12-08",
       "sina_code": "sh513310",
-      "pe": 101616536.38
+      "pe": null
     }
   }
 }
