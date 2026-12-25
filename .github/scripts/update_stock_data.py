@@ -129,20 +129,35 @@ def valid_pe(value):
     return None
 
 
-def parse_pe_items(rows):
+def finite_number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def valid_market_cap(value):
+    return value if finite_number(value) and value > 0 else None  # yuan, not billions
+
+
+def valid_ytd(value):
+    return round(value, 2) if finite_number(value) and value >= -100 else None
+
+
+def parse_market_items(rows):
     return {
-        item['f12']: {'pe': valid_pe(item.get('f9')), 'pe_ttm': valid_pe(item.get('f115'))}
+        item['f12']: {
+            'pe': valid_pe(item.get('f9')) if item['f12'] != '513310' else None,
+            'pe_ttm': valid_pe(item.get('f115')) if item['f12'] != '513310' else None,
+            'market_cap': valid_market_cap(item.get('f20')),
+            'ytd_pct': valid_ytd(item.get('f25')),
+        }
         for item in rows
-        if item.get('f12') in CODES and item.get('f12') != '513310'
+        if item.get('f12') in CODES
     }
 
 
-def fetch_pe_data():
-    """从东方财富批量获取动态市盈率 (PE)"""
+def fetch_market_data():
+    """从东方财富批量获取动态PE、总市值和年初至今涨跌幅"""
     pe_stocks = {}
     for short, info in CODES.items():
-        if short == '513310':  # ETF does not have a company earnings multiple
-            continue
         s = info["s"]
         if s.startswith("sz"):
             secid = f"0.{short}"
@@ -153,20 +168,21 @@ def fetch_pe_data():
         pe_stocks[short] = secid
     
     result = {}
-    # f9 = dynamic PE, f115 = trailing PE; f20/f21 are market capitalizations.
+    # fltt=2: f9 dynamic PE, f115 trailing PE, f20 total cap in yuan,
+    # f21 float cap in yuan, f25 year-to-date percentage (already scaled).
     for host in ('82.push2.eastmoney.com', 'push2.eastmoney.com', 'push2delay.eastmoney.com'):
         missing = [secid for short, secid in pe_stocks.items() if short not in result]
         if not missing:
             break
         try:
             secids = ",".join(missing)
-            url = f'https://{host}/api/qt/ulist.np/get?fltt=2&fields=f2,f9,f12,f20,f21,f115&secids={urllib.parse.quote(secids)}'
+            url = f'https://{host}/api/qt/ulist.np/get?fltt=2&fields=f2,f9,f12,f20,f21,f25,f115&secids={urllib.parse.quote(secids)}'
             req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://quote.eastmoney.com/'})
             with urllib.request.urlopen(req, timeout=10) as resp:
                 data = json.loads(resp.read().decode())
-            result.update(parse_pe_items((data.get('data') or {}).get('diff') or []))
+            result.update(parse_market_items((data.get('data') or {}).get('diff') or []))
         except Exception as e:
-            print(f"⚠️ {host} 获取PE数据失败: {e}")
+            print(f"⚠️ {host} 获取估值/市值/YTD失败: {e}")
     return result
 
 def fetch_stock_data():
@@ -208,22 +224,19 @@ def fetch_stock_data():
     print(f"✓ 成功获取 {len(stocks)} 只股票数据")
     print(f"  交易日期: {trade_date}")
     
-    # 获取动态市盈率
-    print("从东方财富获取动态市盈率...")
-    pe_data = fetch_pe_data()
-    pe_count = 0
+    # All three metrics come from the same Eastmoney quote response.
+    print("从东方财富获取动态市盈率、总市值和YTD...")
+    market_data = fetch_market_data()
     for short in stocks:
-        if short in pe_data and pe_data[short]["pe"]:
-            stocks[short]["pe"] = pe_data[short]["pe"]
-            pe_count += 1
-        else:
-            stocks[short]["pe"] = None
-    print(f"✓ 成功获取 {pe_count} 只市盈率")
+        stocks[short].update(market_data.get(short, {'pe': None, 'pe_ttm': None, 'market_cap': None, 'ytd_pct': None}))
+    for key in ('pe','market_cap','ytd_pct'):
+        print(f"✓ {key}: {sum(s[key] is not None for s in stocks.values())}/{len(stocks)}")
     print(f"  更新类型: {time_label}")
     
     return {
         "update_time": update_time,
         "quote_time": max((s['quote_time'] for s in stocks.values() if s['quote_time']), default=None),
+        "market_snapshot_time": datetime.now(timezone(timedelta(hours=8))).strftime('%Y-%m-%d %H:%M:%S') if market_data else None,
         "stocks": stocks
     }
 

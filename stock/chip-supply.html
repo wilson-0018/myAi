@@ -65,40 +65,40 @@ tr:hover td{background:rgba(68,204,255,.03)}
 // 27只精选标的
 // =====================================================
 const M = [
-  {c:"603986",n:"兆易创新",g:"~38%", m:"820",p:"48.5",y:"+18.2%",k:"<span class=hl>NOR Flash全球前三</span>+MCU龙头；与长鑫合作DRAM；存储周期复苏",t:"🏆|💰|📈",b:"主板"},
-  {c:"688008",n:"澜起科技",g:"~55%", m:"850",p:"62.5",y:"+15.8%",k:"<span class=hl>三星/海力士/美光DDR5直接供应商</span>；PCIe Retimer芯片AI服务器增量",t:"🏆|💰",b:"科创板"},
-  {c:"688126",n:"沪硅产业",g:"~18%", m:"380",p:"—",y:"+12.5%",k:"<span class=hl>300mm大硅片龙头</span>，年产能600万片；存储/逻辑扩产直接受益；国产化率<20%",t:"🏆|📈",b:"科创板"},
-  {c:"688037",n:"芯源微",g:"~42%", m:"180",p:"68.5",y:"+28.5%",k:"<span class=hl>国产唯一涂胶显影</span> → 替代TEL(日系)；国产化率<5%",t:"唯一|⚠️|📈",b:"科创板"},
-  {c:"688012",n:"中微公司",g:"~48%", m:"1250",p:"55.6",y:"+22.3%",k:"<span class=hl>三星/海力士产线验证中</span> → 替代Lam(美系)；CCP/ICP刻蚀5nm/3nm",t:"🏆|💰|⚠️",b:"科创板"},
-  {c:"002371",n:"北方华创",g:"~42%", m:"1450",p:"40.5",y:"+18.8%",k:"<span class=hl>国内设备平台龙头</span>，品类最全；刻蚀/薄膜/清洗/炉管全线布局",t:"🏆|💰",b:"主板"},
-  {c:"688072",n:"拓荆科技",g:"~46%", m:"580",p:"60.2",y:"+25.5%",k:"<span class=hl>3D NAND薄膜核心</span>；长存/长鑫主力 → 替代AMAT(美系)",t:"🏆|💰",b:"科创板"},
-  {c:"688082",n:"盛美上海",g:"~45%", m:"320",p:"38.5",y:"+20.2%",k:"<span class=hl>存储清洗龙头</span>；长鑫/长存主力 → 替代DNS(日系)",t:"🏆|💰",b:"科创板"},
-  {c:"688361",n:"中科飞测",g:"~48%", m:"350",p:"85.6",y:"+35.2%",k:"<span class=hl>国产唯一稀缺</span> → 替代KLA(美系)；检测设备国产化率<5%",t:"📈|⚠️",b:"科创板"},
-  {c:"600641",n:"万业企业",g:"~35%", m:"120",p:"42.8",y:"+12.5%",k:"凯世通 → <span class=hl>替代AMAT(美系)离子注入</span>；国产化率<3%，稀缺性最高",t:"⚠️|📈",b:"主板"},
-  {c:"603650",n:"彤程新材",g:"~32%", m:"280",p:"55.2",y:"+25.8%",k:"北京科华旗下，<span class=hl>国内唯一ArF光刻胶量产</span>；替代JSR/TOK(日系)；国产化率<5%",t:"🏆|💰|📈",b:"主板"},
-  {c:"688268",n:"华特气体",g:"~35%", m:"160",p:"42.5",y:"+18.2%",k:"<span class=hl>ASML认证</span> → 三星/海力士间接供应光刻气；电子特气量价齐升",t:"⚠️|💰",b:"科创板"},
-  {c:"300666",n:"江丰电子",g:"~33%", m:"220",p:"58.6",y:"+32.5%",k:"<span class=hl>进入三星/海力士/台积电靶材链</span>；铝钛铜钽全品类国产龙头",t:"🏆|💰|⚠️|📈",b:"创业板"},
-  {c:"688019",n:"安集科技",g:"~52%", m:"260",p:"62.5",y:"+22.8%",k:"<span class=hl>CMP液龙头</span>，3D NAND全覆盖；三星/海力士供应链验证",t:"🏆|💰|⚠️",b:"科创板"},
-  {c:"002409",n:"雅克科技",g:"~36%", m:"180",p:"35.8",y:"+15.6%",k:"韩子公司UP Chem → <span class=hl>三星/海力士/美光直接供应</span>；前驱体+靶材+特气平台型",t:"⚠️|💰|📈",b:"主板"},
-  {c:"300395",n:"菲利华",g:"~48%", m:"150",p:"42.3",y:"+28.5%",k:"<span class=hl>AMAT/Lam认证</span>，三星/海力士间接供应；石英玻璃+刻蚀环",t:"💰|⚠️",b:"创业板"},
-  {c:"002463",n:"沪电股份",g:"~31%", m:"550",p:"42.5",y:"+45.2%",k:"<span class=hl>AI服务器PCB龙头</span>，英伟达/AMD核心供应商；高端HDI+高频高速PCB受益AI算力爆发；存储服务器PCB需求旺盛",t:"🏆|💰|📈",b:"主板"},
-  {c:"002916",n:"深南电路",g:"~25%", m:"580",p:"98.6",y:"+35.5%",k:"<span class=hl>存储封装基板龙头</span>，长鑫/长存核心供应商；FC-BGA载板国产替代，AI芯片封装关键材料",t:"🏆|💰|📈",b:"主板"},
-  {c:"002938",n:"鹏鼎控股",g:"~23%", m:"650",p:"38.5",y:"+22.8%",k:"<span class=hl>全球最大PCB厂商</span>，苹果/英伟达/AMD核心供应链；FPC+HDI+SLP全品类布局，AI终端+服务器双驱动",t:"🏆|💰",b:"主板"},
-  {c:"300308",n:"中际旭创",g:"~52%", m:"1100",p:"168.5",y:"+58.2%",k:"<span class=hl>全球光模块龙头</span>，英伟达/谷歌800G+1.6T核心供应商；AI数据中心光互联绝对主力；CPO技术布局领先",t:"🏆|💰|📈",b:"创业板"},
-  {c:"300502",n:"新易盛",g:"~43%", m:"520",p:"88.6",y:"+42.5%",k:"<span class=hl>光模块核心厂商</span>，亚马逊/Meta/英伟达供应链；800G放量+1.6T布局；高速率光模块弹性最大标的",t:"🏆|💰|📈",b:"创业板"},
-  {c:"300394",n:"天孚通信",g:"~55%", m:"420",p:"128.5",y:"+48.5%",k:"<span class=hl>光模块上游器件龙头</span>，英伟达/思科供应链；光引擎+FAU+CPO核心器件；高门槛高毛利稀缺标的",t:"🏆|💰",b:"创业板"},
-  {c:"002281",n:"光迅科技",g:"~28%", m:"260",p:"58.5",y:"+32.5%",k:"<span class=hl>国内光模块/光器件龙头</span>，华为/中兴核心供应商；光器件全品类布局；CPO/硅光技术储备深厚；AI数据中心光互联增量弹性大",t:"🏆|💰",b:"主板"},
-  {c:"688498",n:"源杰科技",g:"~45%", m:"120",p:"185.6",y:"+55.8%",k:"<span class=hl>国产光芯片稀缺标的</span>，EML/CW光源芯片突破；替代美日系(博通/Lumentum)；800G/1.6T光模块核心上游，国产化率<10%",t:"📈|❗",b:"科创板"},
-  {c:"601138",n:"工业富联",g:"~8%", m:"3600",p:"28.5",y:"+35.8%",k:"<span class=hl>AI服务器代工龙头</span>，英伟达GB200/水冷服务器核心供应商；全球AI服务器份额>30%；液冷方案+AI交换机增量",t:"🏆|💰",b:"主板"},
-  {c:"000977",n:"浪潮信息",g:"~12%", m:"550",p:"48.6",y:"+28.5%",k:"<span class=hl>国产AI服务器龙头</span>，华为昇腾+英伟达双平台；互联网大厂核心供应商；液冷技术布局领先",t:"🏆|💰|📈",b:"主板"},
-  {c:"603019",n:"中科曙光",g:"~25%", m:"650",p:"55.8",y:"+22.5%",k:"<span class=hl>高性能计算龙头</span>，AI服务器+超算双驱动；国产算力底座核心标的；海光信息战略合作",t:"🏆|💰",b:"主板"},
-  {c:"601869",n:"长飞光纤",g:"~28%", m:"260",p:"35.6",y:"+18.5%",k:"<span class=hl>全球光纤光缆龙头</span>，份额>20%；AI数据中心互联+骨干网升级驱动需求；预制棒核心技术壁垒",t:"🏆|💰",b:"主板"},
-  {c:"600487",n:"亨通光电",g:"~16%", m:"380",p:"18.5",y:"+15.8%",k:"<span class=hl>光纤光缆+海缆龙头</span>，AI数据中心内部互联光缆核心供应商；海洋通信+智慧城市双驱动",t:"🏆|💰|📈",b:"主板"},
-  {c:"600522",n:"中天科技",g:"~18%", m:"480",p:"22.5",y:"+12.5%",k:"<span class=hl>光纤光缆+海缆+新能源</span>，数据中心光互联核心供应商；海上风电+储能带来第二增长曲线",t:"🏆|💰",b:"主板"},
-  {c:"600584",n:"长电科技",g:"~20%", m:"580",p:"42.8",y:"+15.2%",k:"<span class=hl>全球封测前三</span>，存储封测核心供应商；Chiplet先进封装AI驱动；长鑫/长存深度绑定",t:"🏆|💰",b:"主板"},
-  {c:"000021",n:"深科技",g:"~12%", m:"220",p:"25.8",y:"+18.5%",k:"<span class=hl>沛顿存储</span>，长鑫深度绑定；存储封测+模组，受益国产存储扩产周期",t:"📈",b:"主板"},
-  {c:"002156",n:"通富微电",g:"~15%", m:"360",p:"28.6",y:"+22.5%",k:"长鑫/长存<span class=hl>存储封测+AMD核心伙伴</span>；AI芯片封装需求爆发",t:"🏆|💰",b:"主板"},
-  {c:"513310",n:"中韩半导ETF",g:"", m:"—",p:"—",y:"+12.5%",k:"<span class=hl>中韩半导体ETF</span>，一键配置海力士/SK/三星+中国存储芯片链；T+0交易",t:"🎯",b:"ETF"},
+  {c:"603986",n:"兆易创新",g:"~38%", k:"<span class=hl>NOR Flash全球前三</span>+MCU龙头；与长鑫合作DRAM；存储周期复苏",t:"🏆|💰|📈",b:"主板"},
+  {c:"688008",n:"澜起科技",g:"~55%", k:"<span class=hl>三星/海力士/美光DDR5直接供应商</span>；PCIe Retimer芯片AI服务器增量",t:"🏆|💰",b:"科创板"},
+  {c:"688126",n:"沪硅产业",g:"~18%", k:"<span class=hl>300mm大硅片龙头</span>，年产能600万片；存储/逻辑扩产直接受益；国产化率<20%",t:"🏆|📈",b:"科创板"},
+  {c:"688037",n:"芯源微",g:"~42%", k:"<span class=hl>国产唯一涂胶显影</span> → 替代TEL(日系)；国产化率<5%",t:"唯一|⚠️|📈",b:"科创板"},
+  {c:"688012",n:"中微公司",g:"~48%", k:"<span class=hl>三星/海力士产线验证中</span> → 替代Lam(美系)；CCP/ICP刻蚀5nm/3nm",t:"🏆|💰|⚠️",b:"科创板"},
+  {c:"002371",n:"北方华创",g:"~42%", k:"<span class=hl>国内设备平台龙头</span>，品类最全；刻蚀/薄膜/清洗/炉管全线布局",t:"🏆|💰",b:"主板"},
+  {c:"688072",n:"拓荆科技",g:"~46%", k:"<span class=hl>3D NAND薄膜核心</span>；长存/长鑫主力 → 替代AMAT(美系)",t:"🏆|💰",b:"科创板"},
+  {c:"688082",n:"盛美上海",g:"~45%", k:"<span class=hl>存储清洗龙头</span>；长鑫/长存主力 → 替代DNS(日系)",t:"🏆|💰",b:"科创板"},
+  {c:"688361",n:"中科飞测",g:"~48%", k:"<span class=hl>国产唯一稀缺</span> → 替代KLA(美系)；检测设备国产化率<5%",t:"📈|⚠️",b:"科创板"},
+  {c:"600641",n:"万业企业",g:"~35%", k:"凯世通 → <span class=hl>替代AMAT(美系)离子注入</span>；国产化率<3%，稀缺性最高",t:"⚠️|📈",b:"主板"},
+  {c:"603650",n:"彤程新材",g:"~32%", k:"北京科华旗下，<span class=hl>国内唯一ArF光刻胶量产</span>；替代JSR/TOK(日系)；国产化率<5%",t:"🏆|💰|📈",b:"主板"},
+  {c:"688268",n:"华特气体",g:"~35%", k:"<span class=hl>ASML认证</span> → 三星/海力士间接供应光刻气；电子特气量价齐升",t:"⚠️|💰",b:"科创板"},
+  {c:"300666",n:"江丰电子",g:"~33%", k:"<span class=hl>进入三星/海力士/台积电靶材链</span>；铝钛铜钽全品类国产龙头",t:"🏆|💰|⚠️|📈",b:"创业板"},
+  {c:"688019",n:"安集科技",g:"~52%", k:"<span class=hl>CMP液龙头</span>，3D NAND全覆盖；三星/海力士供应链验证",t:"🏆|💰|⚠️",b:"科创板"},
+  {c:"002409",n:"雅克科技",g:"~36%", k:"韩子公司UP Chem → <span class=hl>三星/海力士/美光直接供应</span>；前驱体+靶材+特气平台型",t:"⚠️|💰|📈",b:"主板"},
+  {c:"300395",n:"菲利华",g:"~48%", k:"<span class=hl>AMAT/Lam认证</span>，三星/海力士间接供应；石英玻璃+刻蚀环",t:"💰|⚠️",b:"创业板"},
+  {c:"002463",n:"沪电股份",g:"~31%", k:"<span class=hl>AI服务器PCB龙头</span>，英伟达/AMD核心供应商；高端HDI+高频高速PCB受益AI算力爆发；存储服务器PCB需求旺盛",t:"🏆|💰|📈",b:"主板"},
+  {c:"002916",n:"深南电路",g:"~25%", k:"<span class=hl>存储封装基板龙头</span>，长鑫/长存核心供应商；FC-BGA载板国产替代，AI芯片封装关键材料",t:"🏆|💰|📈",b:"主板"},
+  {c:"002938",n:"鹏鼎控股",g:"~23%", k:"<span class=hl>全球最大PCB厂商</span>，苹果/英伟达/AMD核心供应链；FPC+HDI+SLP全品类布局，AI终端+服务器双驱动",t:"🏆|💰",b:"主板"},
+  {c:"300308",n:"中际旭创",g:"~52%", k:"<span class=hl>全球光模块龙头</span>，英伟达/谷歌800G+1.6T核心供应商；AI数据中心光互联绝对主力；CPO技术布局领先",t:"🏆|💰|📈",b:"创业板"},
+  {c:"300502",n:"新易盛",g:"~43%", k:"<span class=hl>光模块核心厂商</span>，亚马逊/Meta/英伟达供应链；800G放量+1.6T布局；高速率光模块弹性最大标的",t:"🏆|💰|📈",b:"创业板"},
+  {c:"300394",n:"天孚通信",g:"~55%", k:"<span class=hl>光模块上游器件龙头</span>，英伟达/思科供应链；光引擎+FAU+CPO核心器件；高门槛高毛利稀缺标的",t:"🏆|💰",b:"创业板"},
+  {c:"002281",n:"光迅科技",g:"~28%", k:"<span class=hl>国内光模块/光器件龙头</span>，华为/中兴核心供应商；光器件全品类布局；CPO/硅光技术储备深厚；AI数据中心光互联增量弹性大",t:"🏆|💰",b:"主板"},
+  {c:"688498",n:"源杰科技",g:"~45%", k:"<span class=hl>国产光芯片稀缺标的</span>，EML/CW光源芯片突破；替代美日系(博通/Lumentum)；800G/1.6T光模块核心上游，国产化率<10%",t:"📈|❗",b:"科创板"},
+  {c:"601138",n:"工业富联",g:"~8%", k:"<span class=hl>AI服务器代工龙头</span>，英伟达GB200/水冷服务器核心供应商；全球AI服务器份额>30%；液冷方案+AI交换机增量",t:"🏆|💰",b:"主板"},
+  {c:"000977",n:"浪潮信息",g:"~12%", k:"<span class=hl>国产AI服务器龙头</span>，华为昇腾+英伟达双平台；互联网大厂核心供应商；液冷技术布局领先",t:"🏆|💰|📈",b:"主板"},
+  {c:"603019",n:"中科曙光",g:"~25%", k:"<span class=hl>高性能计算龙头</span>，AI服务器+超算双驱动；国产算力底座核心标的；海光信息战略合作",t:"🏆|💰",b:"主板"},
+  {c:"601869",n:"长飞光纤",g:"~28%", k:"<span class=hl>全球光纤光缆龙头</span>，份额>20%；AI数据中心互联+骨干网升级驱动需求；预制棒核心技术壁垒",t:"🏆|💰",b:"主板"},
+  {c:"600487",n:"亨通光电",g:"~16%", k:"<span class=hl>光纤光缆+海缆龙头</span>，AI数据中心内部互联光缆核心供应商；海洋通信+智慧城市双驱动",t:"🏆|💰|📈",b:"主板"},
+  {c:"600522",n:"中天科技",g:"~18%", k:"<span class=hl>光纤光缆+海缆+新能源</span>，数据中心光互联核心供应商；海上风电+储能带来第二增长曲线",t:"🏆|💰",b:"主板"},
+  {c:"600584",n:"长电科技",g:"~20%", k:"<span class=hl>全球封测前三</span>，存储封测核心供应商；Chiplet先进封装AI驱动；长鑫/长存深度绑定",t:"🏆|💰",b:"主板"},
+  {c:"000021",n:"深科技",g:"~12%", k:"<span class=hl>沛顿存储</span>，长鑫深度绑定；存储封测+模组，受益国产存储扩产周期",t:"📈",b:"主板"},
+  {c:"002156",n:"通富微电",g:"~15%", k:"长鑫/长存<span class=hl>存储封测+AMD核心伙伴</span>；AI芯片封装需求爆发",t:"🏆|💰",b:"主板"},
+  {c:"513310",n:"中韩半导ETF",g:"", k:"<span class=hl>中韩半导体ETF</span>，一键配置海力士/SK/三星+中国存储芯片链；T+0交易",t:"🎯",b:"ETF"},
 ];
 
 // 新浪代码映射
@@ -203,10 +203,10 @@ function render() {
     <div class="gcard mb-3 overflow-x-auto"><table class="w-full"><thead><tr class="border-b border-white/5 bg-d2">
       <th class="text-left w-24 whitespace-nowrap">股票</th>
       <th class="text-center w-16">价格<br><span class="hint">涨跌幅</span></th>
-      <th class="text-center w-9" title="东方财富动态市盈率；来自最近后端快照">PE<br><span class="hint">快照</span></th>
-      <th class="text-center w-14">市值<br><span class="hint">亿</span></th>
-      <th class="text-center w-9">YTD</th>
-      <th class="text-center w-10">毛利率</th>
+      <th class="text-center w-9" title="动态市盈率；数据源和时间见顶部">PE<br><span class="hint">动态</span></th>
+      <th class="text-center w-14" title="总市值（人民币亿元）；数据源和时间见顶部">总市值<br><span class="hint">亿元</span></th>
+      <th class="text-center w-9" title="年初至今涨跌幅；数据源和时间见顶部">YTD<br><span class="hint">年内</span></th>
+      <th class="text-center w-10" title="原始资料估算，非实时财务数据">毛利率<br><span class="hint">原资料</span></th>
       <th class="text-center w-14">板块</th>
       
       <th class="text-left">核心看点 · 美韩替代逻辑</th>
@@ -217,7 +217,7 @@ function render() {
       const ld = liveData[x.c];
       let priceDisplay;
       if (ld && ld.price) {
-        const p = ld.price.toFixed(2);
+        const p = ld.price.toFixed(x.b === 'ETF' ? 3 : 2);
         const c = ld.change_pct;
         const sign = c >= 0 ? '+' : '';
         const color = c >= 0 ? '#ef4444' : '#22c55e';
@@ -233,6 +233,11 @@ function render() {
       } else {
         peDisplay = '<span class="font-mono text-[11px] text-gray-500" title="暂无有效动态市盈率">—</span>';
       }
+      const capDisplay = ld && Number.isFinite(ld.market_cap) && ld.market_cap > 0
+        ? (ld.market_cap / 1e8).toFixed(2) : '—';
+      const ytd = ld && ld.ytd_pct;
+      const ytdDisplay = Number.isFinite(ytd) && ytd >= -100
+        ? `<span style="color:${ytd > 0 ? '#ef4444' : ytd < 0 ? '#22c55e' : '#e0e0e0'}">${ytd > 0 ? '+' : ''}${ytd.toFixed(2)}%</span>` : '—';
 
       let tl = '';
       if (x.t.includes('🏆')) tl += '<span class="tag bg-green-500/10 text-green-300">🏆 龙头</span> ';
@@ -251,8 +256,8 @@ function render() {
         <td><span style="color:#44ccff" class="font-mono text-[11px] font-semibold">${x.c}</span><br><span style="color:#44ccff" class="font-medium text-[12px]">${x.n}</span></td>
         <td class="text-center">${priceDisplay}</td>
         <td class="text-center font-mono text-[11px]">${peDisplay}</td>
-        <td class="text-center font-mono text-[11px] text-white">${x.m || '—'}</td>
-        <td class="text-center font-mono text-[11px] text-green-400">${x.y}</td>
+        <td class="text-center font-mono text-[11px] text-white">${capDisplay}</td>
+        <td class="text-center font-mono text-[11px]">${ytdDisplay}</td>
         <td class="text-center font-mono text-[11px] text-yellow-300">${x.g}</td>
         <td class="text-center font-mono text-[11px]"><span class="tag ${bc}">${x.b}</span></td>
         <td class="text-[11px] leading-relaxed">${x.k}</td>
@@ -269,7 +274,7 @@ function render() {
 // =====================================================
 // 加载数据：先尝试JSON后端数据，再尝试新浪实时
 // =====================================================
-function loadData() {
+function loadData(forceLive = false) {
   const st = document.getElementById('st');
   const sd = document.getElementById('sd');
   const label = document.getElementById('stLabel');
@@ -284,41 +289,97 @@ function loadData() {
     const n = Object.keys(liveData).length;
     label.textContent = quoteTime ? '行情时间（北京时间） ' + quoteTime : '行情时间未知';
     label.style.color = n ? '#44ccff' : '#ef4444';
-    st.textContent = n ? `${n}只 · ${freshestSource} · PE快照 ${snapshotTime || '暂无'}` : '行情加载失败';
+    st.textContent = n ? `${n}只 · ${freshestSource} · PE/市值/YTD快照 ${snapshotTime || '暂无'}` : '行情加载失败';
     sd.className = 'w-1.5 h-1.5 rounded-full ' + (n ? 'bg-green-400' : 'bg-red-400');
     document.getElementById('refreshBtn').disabled = false;
     render();
   }
   setTimeout(finish, 12000);
+  function tryLive() {
+    loadTencentData((actualTime, rows) => {
+      if (done || _refreshGen !== gen) return;
+      if (actualTime && rows) {
+        liveData = rows;
+        quoteTime = snapshotTime = actualTime;
+        freshestSource = '腾讯行情';
+        finish();
+        return;
+      }
+      loadSinaData((actualTime, count) => {
+        if (actualTime && count) { quoteTime = actualTime; freshestSource = '新浪行情 · 估值仍为快照'; }
+        finish();
+      }, gen, quoteTime, () => done);
+    }, gen, quoteTime, () => done);
+  }
   const applySnapshot = d => {
     if (done || _refreshGen !== gen) return;
     for (const [short, info] of Object.entries(d.stocks || {})) {
       if (info && Number.isFinite(info.price) && info.price > 0 && Number.isFinite(info.change_pct)) {
-        liveData[short] = {price:info.price, change_pct:info.change_pct, pe:info.pe};
+        liveData[short] = {price:info.price, change_pct:info.change_pct, pe:info.pe, market_cap:info.market_cap, ytd_pct:info.ytd_pct};
       }
     }
-    snapshotTime = d.update_time || '';
+    snapshotTime = d.market_snapshot_time || '';
     quoteTime = d.quote_time || Object.values(d.stocks || {}).map(v => v.date || '').sort().pop() || '';
     freshestSource = '后端快照';
     const ts = Date.parse(quoteTime.replace(' ', 'T') + (quoteTime.length >= 16 ? '+08:00' : ''));
     // Fresh snapshots suffice; otherwise try live quotes without discarding the snapshot.
-    if (!Number.isFinite(ts) || Date.now() - ts > 10 * 60 * 1000) {
-      loadSinaData((actualTime, count) => {
-        if (actualTime && count) { quoteTime = actualTime; freshestSource = '新浪行情'; }
-        finish();
-      }, gen, quoteTime, () => done);
-    } else { finish(); }
+    if (forceLive || !Number.isFinite(ts) || Date.now() - ts > 10 * 60 * 1000) tryLive();
+    else finish();
   };
   fetch(JSON_PATH + '?t=' + Date.now(), {cache:'no-store'})
     .then(r => { if (!r.ok) throw new Error('snapshot'); return r.json(); })
     .then(applySnapshot)
     .catch(() => {
       if (done || _refreshGen !== gen) return;
-      loadSinaData((actualTime, count) => {
-        if (actualTime && count) { quoteTime = actualTime; freshestSource = '新浪行情'; }
-        finish();
-      }, gen, '', () => done);
+      tryLive();
     });
+}
+
+function parseTencentQuote(raw, short) {
+  if (typeof raw !== 'string') return null;
+  const a = raw.split('~');
+  const num = i => a[i] && a[i].trim() !== '' && Number.isFinite(Number(a[i])) ? Number(a[i]) : null;
+  const t = a[30] || '';
+  if (a[2] !== short || !/^\d{14}$/.test(t) || !(num(3) > 0) || num(32) === null) return null;
+  const quote_time = `${t.slice(0,4)}-${t.slice(4,6)}-${t.slice(6,8)} ${t.slice(8,10)}:${t.slice(10,12)}:${t.slice(12,14)}`;
+  // Live Tencent fields cross-checked with Eastmoney: 52 dynamic PE,
+  // 45 total capitalization in CNY 100m, 62 YTD percentage.
+  const pe = num(52), cap = num(45), ytd = num(62);
+  return {price:num(3),change_pct:num(32),quote_time,
+    pe:short !== '513310' && pe > 0 && pe < 1000000 ? pe : null,
+    market_cap:cap > 0 ? cap * 1e8 : null,
+    ytd_pct:ytd !== null && ytd >= -100 ? ytd : null};
+}
+
+function loadTencentData(callback, gen, snapshotQuoteTime, isDone) {
+  const scr = document.createElement('script');
+  const codes = Object.values(CM);
+  let settled = false;
+  function finish(time, rows) {
+    if (settled) return;
+    settled = true;
+    if (scr.parentNode) scr.parentNode.removeChild(scr);
+    if (_refreshGen === gen && !isDone()) callback(time, rows);
+  }
+  // Clear old globals so a partial or failed response cannot appear fresh.
+  for (const code of codes) window['v_' + code] = undefined;
+  scr.charset = 'gbk';
+  scr.src = 'https://qt.gtimg.cn/q=' + codes.join(',') + '&_=' + Date.now();
+  scr.onload = () => {
+    const rows = {};
+    let latest = '';
+    for (const [short, code] of Object.entries(CM)) {
+      const q = parseTencentQuote(window['v_' + code], short);
+      if (!q) return finish('', null);
+      rows[short] = q;
+      if (q.quote_time > latest) latest = q.quote_time;
+    }
+    if (latest < snapshotQuoteTime) return finish('', null);
+    finish(latest, rows);
+  };
+  scr.onerror = () => finish('', null);
+  setTimeout(() => finish('', null), 5000);
+  document.body.appendChild(scr);
 }
 
 function loadSinaData(finishCb, gen, snapshotQuoteTime, isDone) {
@@ -338,7 +399,7 @@ function loadSinaData(finishCb, gen, snapshotQuoteTime, isDone) {
       const price = Number(a[3]), prev = Number(a[2]);
       const t = a[30] && a[31] ? a[30] + ' ' + a[31] : '';
       if (!(price > 0 && prev > 0) || !t || t < snapshotQuoteTime) continue;
-      quotes[short] = {price: Math.round(price*100)/100, change_pct: Math.round((price-prev)/prev*10000)/100};
+      quotes[short] = {price: price, change_pct: Math.round((price-prev)/prev*10000)/100};
       if (t > latest) latest = t;
       n++;
     }
@@ -350,7 +411,7 @@ function loadSinaData(finishCb, gen, snapshotQuoteTime, isDone) {
   document.body.appendChild(scr);
 }
 
-function init() { loadData(); }
+function init(forceLive = false) { loadData(forceLive); }
 
 function reloadData() {
   _refreshGen++;
@@ -359,7 +420,7 @@ function reloadData() {
   document.getElementById('stLabel').textContent = '';
   document.getElementById('sd').className = 'w-1.5 h-1.5 rounded-full bg-yellow-400 animate-pulse';
   liveData = {};
-  init();
+  init(true);
 }
 
 init();
