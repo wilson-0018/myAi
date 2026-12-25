@@ -203,7 +203,7 @@ function render() {
     <div class="gcard mb-3 overflow-x-auto"><table class="w-full"><thead><tr class="border-b border-white/5 bg-d2">
       <th class="text-left w-24 whitespace-nowrap">股票</th>
       <th class="text-center w-16">价格<br><span class="hint">涨跌幅</span></th>
-      <th class="text-center w-9">PE</th>
+      <th class="text-center w-9" title="东方财富动态市盈率；来自最近后端快照">PE<br><span class="hint">快照</span></th>
       <th class="text-center w-14">市值<br><span class="hint">亿</span></th>
       <th class="text-center w-9">YTD</th>
       <th class="text-center w-10">毛利率</th>
@@ -227,11 +227,11 @@ function render() {
       }
 
       let peDisplay;
-      if (ld && ld.pe) {
+      if (ld && Number.isFinite(ld.pe) && ld.pe > 0 && ld.pe < 1000000) {
         const peColor = ld.pe < 0 ? '#22c55e' : ld.pe > 100 ? '#ef4444' : '#e0e0e0';
         peDisplay = `<span class="font-mono text-[11px]" style="color:${peColor}">${ld.pe}</span>`;
       } else {
-        peDisplay = `<span class="font-mono text-[11px] text-gray-500">${x.p}</span>`;
+        peDisplay = '<span class="font-mono text-[11px] text-gray-500" title="暂无有效动态市盈率">—</span>';
       }
 
       let tl = '';
@@ -264,147 +264,93 @@ function render() {
   }
   document.getElementById('app').innerHTML = h;
 
-  for (const x of M) {
-    if (prices && prices.length >= 2) {
-      const isUp = prices[prices.length-1] >= prices[0];
-    }
-  }
 }
 
 // =====================================================
 // 加载数据：先尝试JSON后端数据，再尝试新浪实时
 // =====================================================
-function loadData(callback) {
+function loadData() {
   const st = document.getElementById('st');
   const sd = document.getElementById('sd');
-  st.textContent = '加载数据...';
-  sd.className = 'w-1.5 h-1.5 rounded-full bg-yellow-400 animate-pulse';
+  const label = document.getElementById('stLabel');
   const gen = _refreshGen;
-
   let done = false;
+  let snapshotTime = '';
+  let quoteTime = '';
+  let freshestSource = '';
   function finish() {
-    if (done) return;
+    if (done || _refreshGen !== gen) return;
     done = true;
     const n = Object.keys(liveData).length;
-    const period = getTradePeriod();
-    document.getElementById('stLabel').textContent = getDisplayText(period);
-    document.getElementById('stLabel').style.color = period.color;
-    st.textContent = (n >= 25 ? n + '只 ✅' : n + '只');
-    sd.className = 'w-1.5 h-1.5 rounded-full bg-green-400';
+    label.textContent = quoteTime ? '行情时间（北京时间） ' + quoteTime : '行情时间未知';
+    label.style.color = n ? '#44ccff' : '#ef4444';
+    st.textContent = n ? `${n}只 · ${freshestSource} · PE快照 ${snapshotTime || '暂无'}` : '行情加载失败';
+    sd.className = 'w-1.5 h-1.5 rounded-full ' + (n ? 'bg-green-400' : 'bg-red-400');
     document.getElementById('refreshBtn').disabled = false;
     render();
   }
-
-  // 先尝试JSON后端数据（更快、更稳定）
-  fetch(JSON_PATH + '?t=' + Date.now())
-    .then(r => r.ok ? r.json() : Promise.reject())
-    .then(d => {
-      if (_refreshGen !== gen) return;
-      let n = 0;
-      for (const [short, info] of Object.entries(d.stocks)) {
-        if (info && info.price && info.price > 0) {
-          liveData[short] = { price: info.price, change_pct: info.change_pct, pe: info.pe || null };
-          n++;
-        }
+  setTimeout(finish, 12000);
+  const applySnapshot = d => {
+    if (done || _refreshGen !== gen) return;
+    for (const [short, info] of Object.entries(d.stocks || {})) {
+      if (info && Number.isFinite(info.price) && info.price > 0 && Number.isFinite(info.change_pct)) {
+        liveData[short] = {price:info.price, change_pct:info.change_pct, pe:info.pe};
       }
-      // JSON数据来自后端，显示时段标签和动态时间
-      const period = getTradePeriod();
-      const timeStr = period.isLive
-        ? `${period.date} ${period.time}`
-        : `${period.date} ${period.time}`;
-      document.getElementById('stLabel').textContent = getDisplayText(period);
-      document.getElementById('stLabel').style.color = period.color;
-      st.textContent = timeStr + ' · ' + n + '只 ✅';
-      finish();
-    })
+    }
+    snapshotTime = d.update_time || '';
+    quoteTime = d.quote_time || Object.values(d.stocks || {}).map(v => v.date || '').sort().pop() || '';
+    freshestSource = '后端快照';
+    const ts = Date.parse(quoteTime.replace(' ', 'T') + (quoteTime.length >= 16 ? '+08:00' : ''));
+    // Fresh snapshots suffice; otherwise try live quotes without discarding the snapshot.
+    if (!Number.isFinite(ts) || Date.now() - ts > 10 * 60 * 1000) {
+      loadSinaData((actualTime, count) => {
+        if (actualTime && count) { quoteTime = actualTime; freshestSource = '新浪行情'; }
+        finish();
+      }, gen, quoteTime, () => done);
+    } else { finish(); }
+  };
+  fetch(JSON_PATH + '?t=' + Date.now(), {cache:'no-store'})
+    .then(r => { if (!r.ok) throw new Error('snapshot'); return r.json(); })
+    .then(applySnapshot)
     .catch(() => {
-      // JSON失败→转新浪实时
-      if (_refreshGen !== gen) return;
-      const period = getTradePeriod();
-      document.getElementById('stLabel').textContent = getDisplayText(period);
-      document.getElementById('stLabel').style.color = period.color;
-      st.textContent = '尝试新浪实时...';
-      loadSinaData(finish);
+      if (done || _refreshGen !== gen) return;
+      loadSinaData((actualTime, count) => {
+        if (actualTime && count) { quoteTime = actualTime; freshestSource = '新浪行情'; }
+        finish();
+      }, gen, '', () => done);
     });
 }
 
-function loadSinaData(finishCb) {
+function loadSinaData(finishCb, gen, snapshotQuoteTime, isDone) {
   const codes = Object.values(CM).join(',');
   const scr = document.createElement('script');
-  const cbName = 'sina_cb_' + Date.now() + '_' + _refreshGen;
-  const gen = _refreshGen;
   scr.setAttribute('data-sina', '1');
-
-  window[cbName] = function() {};
-  scr.src = 'https://hq.sinajs.cn/list=' + codes;
+  scr.src = 'https://hq.sinajs.cn/list=' + codes + '&_=' + Date.now();
+  function cleanup() { if (scr.parentNode) scr.parentNode.removeChild(scr); }
   scr.onload = function() {
-    if (_refreshGen !== gen) {
-      delete window[cbName];
-      try { if (scr.parentNode) scr.parentNode.removeChild(scr); } catch(e) {}
-      return;
-    }
-    let n = 0, tradeDate = '';
+    if (_refreshGen !== gen || isDone()) { cleanup(); return; }
+    let n = 0, latest = '';
+    const quotes = {};
     for (const [short, sinaCode] of Object.entries(CM)) {
       const v = window['hq_str_' + sinaCode];
       if (!v) continue;
       const a = v.split(',');
-      if (a.length < 6) continue;
-      const price = parseFloat(a[3]), prev = parseFloat(a[2]);
-      if (price > 0) {
-        const cg = prev > 0 ? Math.round((price - prev) / prev * 10000) / 100 : 0;
-        liveData[short] = { price: Math.round(price * 100) / 100, change_pct: cg };
-        n++;
-      }
-      if (a.length > 30 && a[30] && !tradeDate) tradeDate = a[30];
+      const price = Number(a[3]), prev = Number(a[2]);
+      const t = a[30] && a[31] ? a[30] + ' ' + a[31] : '';
+      if (!(price > 0 && prev > 0) || !t || t < snapshotQuoteTime) continue;
+      quotes[short] = {price: Math.round(price*100)/100, change_pct: Math.round((price-prev)/prev*10000)/100};
+      if (t > latest) latest = t;
+      n++;
     }
-    if (n > 0) {
-      const now = new Date();
-      const period = getTradePeriod();
-      document.getElementById('stLabel').textContent = getDisplayText(period);
-      document.getElementById('stLabel').style.color = period.color;
-      // 显示更新时间
-      const timeStr = now.toLocaleTimeString('zh-CN', {hour: '2-digit', minute: '2-digit', hour12: false});
-      document.getElementById('st').textContent = (tradeDate || '') + ' · ' + n + '只 ✅ ' + timeStr;
-    }
-    if (finishCb) finishCb();
-    try { if (scr.parentNode) scr.parentNode.removeChild(scr); } catch(e) {}
-    delete window[cbName];
+    for (const [short, quote] of Object.entries(quotes)) liveData[short] = {...liveData[short], ...quote};
+    finishCb(latest, n);
+    cleanup();
   };
-  scr.onerror = function() {
-    if (_refreshGen !== gen) return;
-    document.getElementById('st').textContent = '数据加载失败';
-    document.getElementById('sd').className = 'w-1.5 h-1.5 rounded-full bg-red-400';
-    if (finishCb) finishCb();
-    try { if (scr.parentNode) scr.parentNode.removeChild(scr); } catch(e) {}
-    delete window[cbName];
-  };
+  scr.onerror = function() { cleanup(); finishCb('', 0); };
   document.body.appendChild(scr);
 }
 
-// =====================================================
-// 启动 & 刷新
-// =====================================================
-function init() {
-  document.getElementById('st').textContent = '加载数据...';
-  const gen = _refreshGen;
-  let timeoutDone = false;
-
-  function done() {
-    if (timeoutDone) return;
-    const n = Object.keys(liveData).length;
-    document.getElementById('st').textContent = (n >= 25 ? n + '只 ✅' : n + '只') + ' · 完成';
-    document.getElementById('sd').className = 'w-1.5 h-1.5 rounded-full bg-green-400';
-    document.getElementById('refreshBtn').disabled = false;
-    timeoutDone = true;
-  }
-
-  setTimeout(function() {
-    if (_refreshGen !== gen) return;
-    if (!timeoutDone) done();
-  }, 12000);
-
-  loadData(done);
-}
+function init() { loadData(); }
 
 function reloadData() {
   _refreshGen++;
@@ -420,3 +366,4 @@ init();
 </script>
 </body>
 </html>
+

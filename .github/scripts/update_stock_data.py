@@ -6,6 +6,7 @@
 """
 
 import json
+import math
 import os
 import re
 import sys
@@ -113,17 +114,35 @@ def parse_sina_data(text):
             "price": price,
             "change_pct": change_pct,
             "date": date_str,
-            "sina_code": sina_code
+            "sina_code": sina_code,
+            "quote_time": f"{date_str} {vals[31]}" if date_str and len(vals) > 31 and vals[31] else None,
         }
         if not trade_date and date_str:
             trade_date = date_str
     
     return stocks, trade_date
 
+def valid_pe(value):
+    # fltt=2 returns decimal multiples; negative/zero means no meaningful PE.
+    if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and 0 < value < 1_000_000:
+        return round(value, 2)
+    return None
+
+
+def parse_pe_items(rows):
+    return {
+        item['f12']: {'pe': valid_pe(item.get('f9')), 'pe_ttm': valid_pe(item.get('f115'))}
+        for item in rows
+        if item.get('f12') in CODES and item.get('f12') != '513310'
+    }
+
+
 def fetch_pe_data():
     """从东方财富批量获取动态市盈率 (PE)"""
     pe_stocks = {}
     for short, info in CODES.items():
+        if short == '513310':  # ETF does not have a company earnings multiple
+            continue
         s = info["s"]
         if s.startswith("sz"):
             secid = f"0.{short}"
@@ -133,28 +152,22 @@ def fetch_pe_data():
             continue
         pe_stocks[short] = secid
     
-    try:
-        secids = ",".join(pe_stocks.values())
-        url = f'https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&fields=f2,f3,f12,f14,f20,f21&secids={urllib.parse.quote(secids)}'
-        req = urllib.request.Request(url, headers={
-            'User-Agent': 'Mozilla/5.0',
-            'Referer': 'https://quote.eastmoney.com/'
-        })
-        resp = urllib.request.urlopen(req, timeout=15)
-        data = json.loads(resp.read().decode())
-        
-        result = {}
-        for item in data.get('data', {}).get('diff', []):
-            code = item.get('f12', '')
-            f20 = item.get('f20')  # 动态市盈率 (×100)
-            f21 = item.get('f21')  # TTM市盈率
-            pe = round(f20 / 100, 2) if f20 and isinstance(f20, (int, float)) and f20 > 0 else None
-            pe_ttm = round(f21 / 100, 2) if f21 and isinstance(f21, (int, float)) and f21 > 0 else None
-            result[code] = {"pe": pe, "pe_ttm": pe_ttm}
-        return result
-    except Exception as e:
-        print(f"⚠️ 获取PE数据失败: {e}")
-        return {}
+    result = {}
+    # f9 = dynamic PE, f115 = trailing PE; f20/f21 are market capitalizations.
+    for host in ('82.push2.eastmoney.com', 'push2.eastmoney.com', 'push2delay.eastmoney.com'):
+        missing = [secid for short, secid in pe_stocks.items() if short not in result]
+        if not missing:
+            break
+        try:
+            secids = ",".join(missing)
+            url = f'https://{host}/api/qt/ulist.np/get?fltt=2&fields=f2,f9,f12,f20,f21,f115&secids={urllib.parse.quote(secids)}'
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://quote.eastmoney.com/'})
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                data = json.loads(resp.read().decode())
+            result.update(parse_pe_items((data.get('data') or {}).get('diff') or []))
+        except Exception as e:
+            print(f"⚠️ {host} 获取PE数据失败: {e}")
+    return result
 
 def fetch_stock_data():
     """获取股票数据"""
@@ -189,6 +202,8 @@ def fetch_stock_data():
     if not stocks:
         print("⚠️ 未获取到数据，使用备选逻辑")
         raise Exception("未能从新浪获取数据")
+    if len(stocks) != len(CODES):
+        raise RuntimeError(f"行情不完整: {len(stocks)}/{len(CODES)}，保留上一版数据")
     
     print(f"✓ 成功获取 {len(stocks)} 只股票数据")
     print(f"  交易日期: {trade_date}")
@@ -208,6 +223,7 @@ def fetch_stock_data():
     
     return {
         "update_time": update_time,
+        "quote_time": max((s['quote_time'] for s in stocks.values() if s['quote_time']), default=None),
         "stocks": stocks
     }
 
@@ -239,6 +255,7 @@ def main():
                 print(f"  文件大小: {os.path.getsize(output_path)} 字节")
             except Exception as e:
                 print(f"✗ 生成文件失败 {output_path}: {e}")
+                raise
         
         print(f"✓ 共更新 {len(data['stocks'])} 只股票")
         print(f"✓ 更新时间: {data['update_time']}")
@@ -252,3 +269,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
